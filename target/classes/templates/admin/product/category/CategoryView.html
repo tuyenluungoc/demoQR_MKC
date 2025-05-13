@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{admin/layout/layout :: layout(~{:: title}, ~{:: #css}, ~{:: .content-wrapper}, ~{:: #js})}">
+
+<head>
+  <title>Tất cả bài viết</title>
+
+  <th:block id="css">
+
+  </th:block>
+</head>
+
+<body>
+<div class="content-wrapper">
+  <!-- Content Header (Page header) -->
+  <div class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-12">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a href="/admin/dashboard">Dashboard</a>
+            </li>
+
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <section class="content">
+    <div class="container-fluid">
+      <div class="row py-2">
+        <div class="col-12">
+          <a href="/admin/categories/new" type="button" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Thêm Doanh Mục
+          </a>
+          <a href="/admin/categories" type="button" class="btn btn-info">
+            <i class="fas fa-redo"></i> Refresh
+          </a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+      <table id="table-category" class="table table-bordered table-hover">
+        <thead>
+        <tr>
+          <th>Mã danh mục</th>
+          <th>Tên danh mục</th>
+          <th>Mô tả</th>
+          <th>Hành động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="category : ${categories}">
+          <td th:text="${category.categoryCode}"></td>
+          <td th:text="${category.name}"></td>
+          <td th:text="${category.description}"></td>
+          <td>
+            <a th:href="@{'/categories/edit/' + ${category.categoryCode}}" class="btn btn-sm btn-warning">Chỉnh sửa</a>
+            <button class="btn btn-sm btn-danger" onclick="deleteCategory('${category.categoryCode}')">Xóa</button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<th:block id="js">
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script>
+  $(document).ready(function() {
+    $('#table-category').DataTable();
+  });
+
+  function deleteCategory(categoryCode) {
+    if (confirm('Bạn có chắc chắn muốn xóa danh mục này?')) {
+      fetch(`/api/categories/${categoryCode}`, { method: 'DELETE' })
+              .then(() => window.location.reload())
+              .catch(err => alert('Đã xảy ra lỗi!'));
+    }
+  }
+</script>
+</th:block>
+</body>
+</html>

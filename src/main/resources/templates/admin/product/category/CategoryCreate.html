@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org"
+      th:replace="~{admin/layout/layout :: layout(~{:: title}, ~{:: #css}, ~{:: .content-wrapper}, ~{:: #js})}">
+
+<head>
+    <title>Tất cả Doanh Mục</title>
+
+    <th:block id="css">
+
+    </th:block>
+</head>
+
+<body>
+<div class="content-wrapper">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/admin/dashboard">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="/admin/categories">Danh sách danh mục</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Tạo danh mục</li>
+        </ol>
+    </nav>
+
+    <h2>Tạo danh mục</h2>
+    <form id="categoryForm">
+        <div class="mb-3">
+            <label for="name" class="form-label">Tên danh mục:</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Mô tả:</label>
+            <textarea class="form-control" id="description" name="description"></textarea>
+        </div>
+
+
+
+        <button type="button" class="btn btn-primary" onclick="createCategory()">Tạo danh mục</button>
+    </form>
+</div>
+<th:block id="js">
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        loadParentCategories();
+    });
+
+    function loadParentCategories() {
+        fetch("/api/categories")
+            .then(response => response.json())
+            .then(data => {
+                const parentCategorySelect = document.getElementById("parentCategory");
+                data.forEach(category => {
+                    const option = document.createElement("option");
+                    option.value = category.categoryCode;
+                    option.textContent = category.name;
+                    parentCategorySelect.appendChild(option);
+                });
+            });
+    }
+
+    function createCategory() {
+        const name = document.getElementById("name").value;
+        const description = document.getElementById("description").value;
+        const parentCategoryCode = document.getElementById("parentCategory").value;
+
+        const categoryData = {
+            name: name,
+            description: description,
+            categoryParentCode: parentCategoryCode ? parentCategoryCode : null
+        };
+
+        fetch("/api/categories", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(categoryData)
+        })
+            .then(response => {
+                if (response.ok) {
+                    alert("Danh mục được tạo thành công!");
+                    document.getElementById("categoryForm").reset();
+                    loadParentCategories();
+                } else {
+                    alert("Tạo danh mục thất bại.");
+                }
+            })
+            .catch(error => console.error("Error:", error));
+    }
+</script>
+</th:block>
+</body>
+</html>

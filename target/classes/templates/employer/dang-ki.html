@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký nhà tuyển dụng</title>
+  <link rel="stylesheet" th:href="@{/employer/css/styles.css}"/>
+  <!-- Đảm bảo bạn liên kết với file CSS -->
+</head>
+<body>
+<div class="registration-container">
+  <div class="image-container">
+    <img src="/img/dangki_ngay.png" alt="Đăng ký nhà tuyển dụng" class="registration-image">
+  </div>
+  <div class="registration-form">
+    <h2>Đăng ký nhà tuyển dụng</h2>
+    <form action="/submit-form" method="POST">
+      <div class="form-group">
+        <label for="position">Tên Công ty</label>
+        <select id="position" name="position" class="form-control">
+          <option value="FPTSORTWE">Tập Đoàn FPT</option>
+          <option value="TECHMASTER">Techmaster</option>
+          <option value="BOSCH">Tập Đoàn Bosch</option>
+          <option value="YUNGMONKEY">Công Ty Cổ Phần Young monkey</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <button type="submit" class="btn-submit">Đăng ký</button>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>
