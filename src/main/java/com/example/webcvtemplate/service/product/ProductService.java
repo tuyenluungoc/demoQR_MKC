@@ -10,14 +10,23 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -93,6 +102,113 @@ public class ProductService {
         return productRepository.save(product);
     }
 
+
+    public void importProductsFromCsv(MultipartFile file) throws IOException {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(file.getInputStream()))) {
+            List<Product> products = new ArrayList<>();
+            String line;
+            int lineNumber = 0;
+            boolean isFirstLine = true;
+
+            while ((line = reader.readLine()) != null) {
+                lineNumber++;
+                if (isFirstLine) {
+                    isFirstLine = false;
+                    continue; // Skip header
+                }
+
+                String[] columns = line.split(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)", -1); // Split CSV properly
+                if (columns.length < 8) {
+                    System.out.println("Dòng " + lineNumber + " không đủ cột. Số cột: " + columns.length);
+                    continue;
+                }
+
+                try {
+                    String action = columns[0].trim();
+                    String productCode = columns[1].trim();
+                    String name = columns[2].trim();
+                    String description = columns[3].trim();
+                    BigDecimal price = parseBigDecimal(columns[4].trim());
+                    Long quantity = parseLongSafe(columns[5].trim());
+                    String unit = columns[6].trim();
+                    String categoryName = columns[7].trim();
+
+                    // Tìm hoặc tạo mới category
+                    Category category = categoryRepository.findByName(categoryName)
+                            .orElseGet(() -> {
+                                Category newCategory = new Category();
+                                newCategory.setName(categoryName);
+                                return categoryRepository.save(newCategory);
+                            });
+
+                    // Tìm sản phẩm trùng theo tiêu chí
+                    Optional<Product> existingProduct = productRepository.findByNameAndCategoryAndDescriptionAndUnit(
+                            name, category, description, unit);
+
+                    Product product;
+                    if (existingProduct.isPresent()) {
+                        // Cập nhật sản phẩm tồn tại
+                        product = existingProduct.get();
+                        if ("update".equalsIgnoreCase(action)) {
+                            product.setPrice(price);
+                        }
+                        product.setQuantity(product.getQuantity() + quantity);
+                    } else {
+                        // Tạo sản phẩm mới
+                        product = new Product();
+
+
+
+                        String productCode1 = "PRD" + String.format("%04d", (int) (Math.random() * 10000));
+
+                        product.setProductCode(productCode1);
+
+                        product.setName(name);
+                        product.setDescription(description);
+                        product.setPrice(price);
+                        product.setQuantity(quantity);
+                        product.setUnit(unit);
+                        product.setCategory(category);
+                    }
+
+                    products.add(product);
+                } catch (Exception e) {
+                    System.out.println("Lỗi xử lý dòng " + lineNumber + ": " + e.getMessage());
+                    continue;
+                }
+            }
+
+            if (!products.isEmpty()) {
+                productRepository.saveAll(products);
+            }
+        }
+    }
+
+    // Thêm phương thức này vào ProductRepository
+
+
+    // Helper method để tạo mã sản phẩm tự động
+    private String generateProductCode() {
+        return "SP" + System.currentTimeMillis();
+    }
+
+    private BigDecimal parseBigDecimal(String value) {
+        try {
+            return new BigDecimal(value);
+        } catch (NumberFormatException e) {
+            System.out.println("Giá trị không hợp lệ cho BigDecimal: " + value);
+            return BigDecimal.ZERO;
+        }
+    }
+
+    private Long parseLongSafe(String value) {
+        try {
+            return Long.parseLong(value);
+        } catch (NumberFormatException e) {
+            System.out.println("Giá trị không hợp lệ cho Long: " + value);
+            return 0L;
+        }
+    }
     // Xóa sản phẩm
     public void deleteProduct(String productCode) {
         if (!productRepository.existsById(productCode)) {

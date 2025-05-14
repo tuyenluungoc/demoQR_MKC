@@ -60,12 +60,12 @@
     function createCategory() {
         const name = document.getElementById("name").value;
         const description = document.getElementById("description").value;
-        const parentCategoryCode = document.getElementById("parentCategory").value;
+
 
         const categoryData = {
             name: name,
             description: description,
-            categoryParentCode: parentCategoryCode ? parentCategoryCode : null
+
         };
 
         fetch("/api/categories", {
