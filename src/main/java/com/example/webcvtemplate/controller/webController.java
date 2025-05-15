@@ -1,15 +1,13 @@
 package com.example.webcvtemplate.controller;
 
-import com.example.webcvtemplate.entity.Blog;
-import com.example.webcvtemplate.entity.CVTemplate;
-import com.example.webcvtemplate.entity.Review;
-import com.example.webcvtemplate.entity.User;
+import com.example.webcvtemplate.entity.*;
 import com.example.webcvtemplate.exception.ResourceNotFoundException;
 import com.example.webcvtemplate.model.request.UpsertReviewRequest;
 import com.example.webcvtemplate.model.responser.ChatRequest;
 import com.example.webcvtemplate.model.responser.ChatResponse;
 import com.example.webcvtemplate.service.*;
 
+import com.example.webcvtemplate.service.product.ProductService;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 
@@ -50,6 +48,8 @@ public class webController {
 
     private final ReviewService reviewService;
 
+    private final ProductService productService;
+
 
 
 
@@ -57,8 +57,10 @@ public class webController {
     @GetMapping("/")
     public String getHomePage(Model model) {
         List<Blog> latestBlogs = blogService.getLatestBlogs(4);
+        List<Product>product=productService.getAllProducts();
 
         model.addAttribute("latestBlogs", latestBlogs);
+        model.addAttribute("product", product);
         return "web/index";
     }
 //    blog
