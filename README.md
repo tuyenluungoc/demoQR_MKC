@@ -25,7 +25,7 @@ nhiệm vụ
 		+ Quản Lý Doanh Mục
 			+ Thêm Sửa Xoá Doanh Mục (Thêm được doanh mục, sửa xoá được doanh mục (xoá dung mục cập nhập product bị lỗi xoá null 2 giá trị))
 		+ Quản Lý Sản Phẩm
-			+ Thêm sửa xoá thống kê (Làm Thêm mã vạch cho nhân viên bán hàng) (Thêm được product bằng cách thử công và bằng cách thêm danh sách + file csv chưa thêm được ảnh) sửa xoá đc sp 👍🏻
+			+ Thêm sửa xoá thống kê (Làm Thêm mã vạch cho nhân viên bán hàng) (Thêm được product bằng cách thử công và bằng cách thêm danh sách + file csv đã thêm được ảnh) sửa xoá đc sp 👍🏻
 	+ Quản Lý Khách hàng
 		+ Xem được danh sách khách hàng (Không sửa, không xoá được)
 		+ Xem danh sách khách hàng cứng (list khách quen)
