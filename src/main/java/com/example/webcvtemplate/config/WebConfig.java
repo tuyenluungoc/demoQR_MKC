@@ -20,8 +20,10 @@ public class WebConfig implements WebMvcConfigurer {
 
         // Interceptor kiểm tra quyền truy cập admin
         registry.addInterceptor(roleBasedAuthInterceptor)
-                .addPathPatterns("/admin", "/admin/**", "/api/admin/**")
-                .excludePathPatterns("/admin-assets/**", "/web/js/**", "/web/css/**", "/web/image/**", "/api/cv/**");
+                .addPathPatterns("/admin/**")
+                .excludePathPatterns("/admin-assets/**", "/web/js/**", "/web/css/**", "/web/image/**",
+                        "/api/cv/**");
+
     }
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
