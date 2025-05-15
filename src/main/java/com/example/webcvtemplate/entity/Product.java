@@ -43,16 +43,6 @@ public class Product {
     @JoinColumn(name = "category_code", nullable = true)
     private Category category;
 
-    @ManyToOne(fetch = FetchType.EAGER) // Đổi sang EAGER để tự động tải dữ liệu
-    @JoinColumn(name = "created_by")
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    User createdBy;
-
-    @ManyToOne(fetch = FetchType.EAGER) // Đổi sang EAGER để tự động tải dữ liệu
-    @JoinColumn(name = "updated_by")
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    User updatedBy;
-
     @Column(name = "created_at", updatable = false) // Đảm bảo không tự động cập nhật
     LocalDateTime createdAt;
 

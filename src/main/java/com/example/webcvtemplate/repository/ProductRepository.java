@@ -14,8 +14,7 @@ import java.util.Optional;
 @Repository
 public interface ProductRepository extends JpaRepository<Product, String> {
     List<Product> findByCategory_CategoryCode(String categoryCode);
-    List<Product> findByCreatedBy_UserCode(String userCode);
-    List<Product> findByUpdatedBy_UserCode(String userCode);
+
     List<Product> findByProductCodeIn(List<String> productCodes);
     Optional<Product> findByName(String name);
     Optional<Product> findByProductCode(String productCode);
