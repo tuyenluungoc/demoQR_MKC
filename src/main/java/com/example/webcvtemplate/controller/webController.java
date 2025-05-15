@@ -50,7 +50,7 @@ public class webController {
 
     private final ReviewService reviewService;
 
-    private final CVTemplateService cvTemplateService;
+
 
 
 
@@ -150,10 +150,7 @@ public class webController {
         CVTemplate cvTemplate = (CVTemplate) request.getSession().getAttribute("cvTemplate");
 
         if (Users.isPresent()) {
-            if (cvTemplate == null) {
-                Optional<CVTemplate> optionalCVTemplate = Optional.ofNullable(cvTemplateService.getCVByUserCode(user_code));
-                cvTemplate = optionalCVTemplate.orElse(null);  // Trả về null nếu không có CV
-            }
+
             model.addAttribute("user", Users.get());
             model.addAttribute("cvTemplate", cvTemplate); // Trả về null nếu không có CV
         } else {
@@ -164,32 +161,7 @@ public class webController {
         return "web/profile";
     }
 
-    @GetMapping("/cv/{userCode}")
-    public ResponseEntity<Resource> viewCV(@PathVariable String userCode) {
-        try {
-            // Lấy thông tin CV từ cơ sở dữ liệu
-            CVTemplate cvTemplate = cvTemplateService.getCVByUserCode(userCode);
 
-            // Tạo đường dẫn file
-            Path filePath = Paths.get(cvTemplate.getFilePath());
-            if (!Files.exists(filePath)) {
-                throw new IllegalArgumentException("File không tồn tại.");
-            }
-
-            // Tạo tài nguyên Resource để trả về
-            Resource resource = new UrlResource(filePath.toUri());
-
-            // Thiết lập header để hiển thị file PDF
-            return ResponseEntity.ok()
-                    .contentType(MediaType.APPLICATION_PDF)
-                    .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + filePath.getFileName() + "\"")
-                    .body(resource);
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(null);
-        } catch (Exception e) {
-            return ResponseEntity.status(500).body(null);
-        }
-    }
 
 
 //    chat ai
