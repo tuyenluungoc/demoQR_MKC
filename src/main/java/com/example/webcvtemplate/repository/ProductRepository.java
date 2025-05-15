@@ -24,4 +24,6 @@ public interface ProductRepository extends JpaRepository<Product, String> {
     @Modifying
     @Query("UPDATE Product p SET p.category = NULL WHERE p.category.categoryCode = :categoryCode")
     int clearCategoryFromProducts(@Param("categoryCode") String categoryCode);
+
+
 }

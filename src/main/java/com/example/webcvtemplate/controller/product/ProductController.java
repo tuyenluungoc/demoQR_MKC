@@ -43,4 +43,6 @@ public class ProductController {
         model.addAttribute("product", productService.getProductByCode(productCode));
         return "product/edit"; // Trả về trang view sửa sản phẩm
     }
+
+
 }
