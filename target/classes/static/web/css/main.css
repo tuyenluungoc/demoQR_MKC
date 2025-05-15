@@ -4145,6 +4145,146 @@ body.tg-comingsoonpage:before{
 	font-weight:500;
 	line-height:18px;
 }
+.tg-bookimg {
+	width: 100%;
+	height: 100px; /* Điều chỉnh chiều cao theo ý muốn */
+	overflow: hidden;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: #f5f5f5; /* Màu nền nếu ảnh không tỷ lệ */
+}
+
+.product-image {
+	max-width: 100%;
+	max-height: 100%;
+	width: auto;
+	height: auto;
+	object-fit: contain; /* Giữ tỷ lệ ảnh, có thể thay bằng 'cover' nếu muốn che đầy khung */
+}
+
+/* CSS chung cho toàn bộ section */
+.tg-sectionspace {
+	padding: 50px 0;
+}
+
+/* Đảm bảo mỗi item trong carousel có cùng chiều cao */
+#tg-bestsellingbooksslider .item {
+	height: 100%;
+}
+
+/* Thiết lập card sản phẩm */
+.tg-postbook {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	border: 1px solid #eee;
+	border-radius: 5px;
+	overflow: hidden;
+	box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Phần hình ảnh */
+.tg-bookimg {
+	width: 100%;
+	height: 100px; /* Chiều cao cố định cho ảnh */
+	overflow: hidden;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: #f5f5f5;
+}
+
+.product-image {
+	max-width: 100%;
+	max-height: 100%;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+}
+
+/* Phần nội dung sản phẩm */
+.tg-postbookcontent {
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+	padding: 15px;
+}
+
+/* Phần tên sản phẩm - giới hạn số dòng */
+.tg-booktitle {
+	min-height: 60px; /* Chiều cao tối thiểu */
+	margin-bottom: 10px;
+}
+
+.tg-booktitle h3 {
+	display: -webkit-box;
+	-webkit-line-clamp: 2; /* Giới hạn hiển thị 2 dòng */
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+/* Phần giá */
+.tg-bookprice {
+	margin: 10px 0;
+}
+
+.tg-bookprice ins {
+	text-decoration: none;
+	font-weight: bold;
+	color: #ff6b6b;
+}
+
+/* Nút Add to Basket - luôn ở dưới cùng */
+.tg-btn.tg-btnstyletwo {
+	margin-top: auto;
+	display: flex;
+
+	justify-content: center;
+	padding: 8px 15px;
+
+	color: #000000;
+	border: none;
+	border-radius: 4px;
+	text-decoration: none;
+	transition: background 0.3s;
+}
+
+.tg-btn.tg-btnstyletwo:hover {
+	background: #3e8e41;
+}
+
+/* Responsive điều chỉnh */
+@media (max-width: 767px) {
+	.tg-bookimg {
+		height: 150px;
+	}
+
+	.tg-booktitle {
+		min-height: 50px;
+	}
+}
+
+/* Nếu muốn ảnh che đầy khung (có thể bị crop) */
+/*
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+*/
+
+/* Responsive điều chỉnh */
+@media (max-width: 767px) {
+	.tg-bookimg {
+		height: 200px;
+	}
+}
+
 
 .tg-comingsoonholder .tg-formnewsletter button{top:28px;}
 .tg-comingsoonholder .tg-formnewsletter input{margin:0;}
