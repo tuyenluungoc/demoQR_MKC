@@ -13,4 +13,5 @@ public interface CategoryRepository extends JpaRepository<Category, String> {
     List<Category> findByParentCategory_CategoryCode(String parentCode);
     // Sửa tên phương thức
     Optional<Category> findByCategoryCode(String categoryCode);
+
 }

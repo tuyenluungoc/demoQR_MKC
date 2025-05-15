@@ -3,6 +3,7 @@ package com.example.webcvtemplate.rest.product;
 import com.example.webcvtemplate.entity.Category;
 import com.example.webcvtemplate.service.product.CategoryService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,8 +38,12 @@ public class CategoryRestController {
     }
 
     @DeleteMapping("/{categoryCode}")
-    public ResponseEntity<Void> deleteCategory(@PathVariable String categoryCode) {
-        categoryService.deleteCategory(categoryCode);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<?> deleteCategory(@PathVariable String categoryCode) {
+        try {
+            categoryService.deleteCategoryAndClearProducts(categoryCode);
+            return ResponseEntity.ok("Xóa danh mục thành công và cập nhật sản phẩm liên quan.");
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Lỗi khi xóa danh mục.");
+        }
     }
 }

@@ -39,9 +39,9 @@ public class Product {
     @Column(name = "unit")
     String unit;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "category_code", nullable = false)
-    Category category;
+    @ManyToOne
+    @JoinColumn(name = "category_code", nullable = true)
+    private Category category;
 
     @ManyToOne(fetch = FetchType.EAGER) // Đổi sang EAGER để tự động tải dữ liệu
     @JoinColumn(name = "created_by")
