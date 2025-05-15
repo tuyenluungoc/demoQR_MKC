@@ -65,8 +65,7 @@ public class ProductService {
         product.setCategory(category);
 
         // Gán thông tin người tạo và cập nhật
-        product.setCreatedBy(currentUser);
-        product.setUpdatedBy(currentUser);
+
         product.setCreatedAt(LocalDateTime.now());
         product.setUpdatedAt(LocalDateTime.now());
 
@@ -101,7 +100,7 @@ public class ProductService {
         product.setQuantity(updatedProduct.getQuantity());
         product.setUnit(updatedProduct.getUnit());
         product.setCategory(updatedProduct.getCategory());
-        product.setUpdatedBy(updatedBy);
+
         product.setUpdatedAt(LocalDateTime.now());
 
         return productRepository.save(product);

@@ -149,12 +149,12 @@ public class webController {
         }
 
         Optional<User> Users = userService.findByUserCode(user_code);
-        CVTemplate cvTemplate = (CVTemplate) request.getSession().getAttribute("cvTemplate");
+
 
         if (Users.isPresent()) {
 
             model.addAttribute("user", Users.get());
-            model.addAttribute("cvTemplate", cvTemplate); // Trả về null nếu không có CV
+
         } else {
             redirectAttributes.addFlashAttribute("error", "Không tìm thấy người dùng");
             return "redirect:/";

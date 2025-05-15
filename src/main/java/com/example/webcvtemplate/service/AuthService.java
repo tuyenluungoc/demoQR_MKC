@@ -77,7 +77,7 @@ public class AuthService {
     }
     public void register(RegisterRequest request) throws BadRequestException {
         // Kiểm tra xem email đã tồn tại chưa
-        if (userRepository.existsByEmailAndRole(request.getEmail(), UserRole.USER)) {
+        if (userRepository.existsByEmailAndRole(request.getEmail(), UserRole.SALE)) {
             throw new BadRequestException("Email đã tồn tại");
         }
 
@@ -95,12 +95,11 @@ public class AuthService {
                 .name(request.getName())
                 .email(request.getEmail())
                 .password(encodedPassword)
-                .province(request.getProvince())
-                .district(request.getDistrict())
-                .town(request.getTown())
+
+
                 .address(request.getAddress())
                 .sdt(request.getSdt())
-                .role(UserRole.USER)
+                .role(UserRole.SALE)
                 .otp(generateOtp())  // Tạo OTP
                 .isVerified(false)
                 .otpExpiry(LocalDateTime.now().plusMinutes(5))  // Thời gian hết hạn OTP (15 phút)
@@ -135,9 +134,7 @@ public class AuthService {
                 .name(request.getName())
                 .email(request.getEmail())
                 .password(encodedPassword)
-                .province(request.getProvince())
-                .district(request.getDistrict())
-                .town(request.getTown())
+
                 .address(request.getAddress())
                 .sdt(request.getSdt())
                 .role(UserRole.ADMIN)

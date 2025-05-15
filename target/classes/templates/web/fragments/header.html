@@ -27,30 +27,7 @@
                             </a>
                         </li>
                     </ul>
-                    <div class="tg-userlogin d-flex align-items-center">
-                        <!-- Kiểm tra nếu người dùng đã đăng nhập -->
-                        <div th:if="${session.currentUser != null}" class="d-flex align-items-center">
-                            <!-- Ảnh đại diện của người dùng -->
-                            <figure>
-                                <a href="javascript:void(0);">
-                                    <img th:src="${session.currentUser.avatar}" alt="image description" class="rounded-circle" style="width: 40px; height: 40px;"
-                                         onerror="this.onerror=null; this.src='/img/logodji.png';">
-                                </a>
-                            </figure>
 
-                            <!-- Hiển thị tên người dùng -->
-                            <span class="ms-2 text-white" th:text="'Hi, ' + ${session.currentUser.name}"></span>
-
-                            <!-- Hiển thị các tùy chọn người dùng -->
-                            <a class="btn btn-link text-white ms-3" th:href="'/editprofile/' + ${session.currentUser.userCode}">Chỉnh sửa hồ sơ</a>
-                            <a class="btn btn-link text-white ms-3" href="javascript:void(0)" onclick="logout()">Đăng xuất</a>
-                        </div>
-
-                        <!-- Nếu người dùng chưa đăng nhập, hiển thị nút Đăng nhập -->
-                        <div th:if="${session.currentUser == null}">
-                            <a class="text-white" href="/dang-nhap">Đăng nhập</a>
-                        </div>
-                    </div>
 
 
 

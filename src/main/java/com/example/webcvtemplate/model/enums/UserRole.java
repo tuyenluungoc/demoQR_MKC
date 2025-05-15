@@ -5,8 +5,8 @@ import lombok.Getter;
 @Getter
 public enum UserRole {
     ADMIN("ROLE_ADMIN"),
-    SALE("ROLE_SALE"),
-    USER("ROLE_USER");
+    SALE("ROLE_SALE");
+
 
     private final String value;
 
