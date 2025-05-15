@@ -37,6 +37,11 @@ public class ProductService {
     private final CategoryRepository categoryRepository;
     private final HttpSession session;
 
+
+    public Product save(Product product) {
+        return productRepository.save(product);
+    }
+
     @Transactional
     public Product createProduct(Product product) {
         // Lấy người dùng từ session
@@ -124,7 +129,7 @@ public class ProductService {
                 }
 
                 try {
-                    String action = columns[0].trim();
+                    String action = columns[0].trim().toLowerCase();
                     String productCode = columns[1].trim();
                     String name = columns[2].trim();
                     String description = columns[3].trim();
@@ -141,34 +146,42 @@ public class ProductService {
                                 return categoryRepository.save(newCategory);
                             });
 
-                    // Tìm sản phẩm trùng theo tiêu chí
-                    Optional<Product> existingProduct = productRepository.findByNameAndCategoryAndDescriptionAndUnit(
-                            name, category, description, unit);
-
                     Product product;
-                    if (existingProduct.isPresent()) {
-                        // Cập nhật sản phẩm tồn tại
-                        product = existingProduct.get();
-                        if ("update".equalsIgnoreCase(action)) {
+                    if ("update".equals(action)) {
+                        // Tìm sản phẩm theo product code nếu là hành động update
+                        Optional<Product> existingProduct = productRepository.findByProductCode(productCode);
+                        if (existingProduct.isPresent()) {
+                            product = existingProduct.get();
+                            product.setName(name);
+                            product.setDescription(description);
                             product.setPrice(price);
+                            product.setQuantity(quantity);
+                            product.setUnit(unit);
+                            product.setCategory(category);
+                        } else {
+                            System.out.println("Không tìm thấy sản phẩm với mã: " + productCode + " ở dòng " + lineNumber);
+                            continue;
                         }
-                        product.setQuantity(product.getQuantity() + quantity);
                     } else {
-                        // Tạo sản phẩm mới
-                        product = new Product();
+                        // Tìm sản phẩm trùng theo tiêu chí nếu là hành động add
+                        Optional<Product> existingProduct = productRepository.findByNameAndCategoryAndDescriptionAndUnit(
+                                name, category, description, unit);
 
-
-
-                        String productCode1 = "PRD" + String.format("%04d", (int) (Math.random() * 10000));
-
-                        product.setProductCode(productCode1);
-
-                        product.setName(name);
-                        product.setDescription(description);
-                        product.setPrice(price);
-                        product.setQuantity(quantity);
-                        product.setUnit(unit);
-                        product.setCategory(category);
+                        if (existingProduct.isPresent()) {
+                            product = existingProduct.get();
+                            product.setQuantity(product.getQuantity() + quantity);
+                        } else {
+                            // Tạo sản phẩm mới
+                            product = new Product();
+                            String generatedProductCode = "PRD" + String.format("%04d", (int) (Math.random() * 10000));
+                            product.setProductCode(generatedProductCode);
+                            product.setName(name);
+                            product.setDescription(description);
+                            product.setPrice(price);
+                            product.setQuantity(quantity);
+                            product.setUnit(unit);
+                            product.setCategory(category);
+                        }
                     }
 
                     products.add(product);
@@ -224,7 +237,9 @@ public class ProductService {
 
     // Tìm sản phẩm theo mã
     public Product getProductByCode(String productCode) {
-        return productRepository.findById(productCode)
+        System.out.println("Received productCode in uploadProductImage: " + productCode);
+
+        return productRepository.findByProductCode(productCode)
                 .orElseThrow(() -> new EntityNotFoundException("Sản phẩm không tồn tại"));
     }
 }

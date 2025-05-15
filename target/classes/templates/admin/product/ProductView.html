@@ -62,6 +62,8 @@
       <th>Category</th>
       <th>Price</th>
       <th>Quantity</th>
+      <th>Image</th>
+
     </tr>
     </thead>
     <tbody>
@@ -72,10 +74,37 @@
       <td th:text="${product.category.name}"></td>
       <td th:text="${product.price}"></td>
       <td th:text="${product.quantity}"></td>
+      <td>
+        <img th:src="${product.image != null ? product.image : '/img/logodji.png'}"
+             alt="Product Image"
+             style="width: 50px; height: 50px;"
+             class="product-image"
+             th:data-product-code="${product.productCode}">
+
+        <input type="file" class="image-upload" accept="image/*"
+               th:attr="data-product-code=${product.productCode}"
+               style="display: none;">
+
+
+        <button type="button" class="select-image-btn">Chọn ảnh đại diện</button>
+
+        <button type="button" class="delete-product-btn">Xóa</button>
+
+
+      </td>
+
+
+      <!--      <td>-->
+<!--        <button type="button" class="edit-btn" th:onclick="'editProduct(' + ${product.productCode} + ')'">Sửa</button>-->
+<!--        <button type="button" class="delete-btn" th:onclick="'deleteProduct(' + ${product.productCode} + ')'">Xóa</button>-->
+<!--      </td>-->
     </tr>
     </tbody>
   </table>
+
 </div>
+
+
 
 <th:block id="js">
   <script>
@@ -103,6 +132,85 @@
         document.getElementById('csvFileInput').click();
       });
     });
+
+    // chọn img
+    document.addEventListener('DOMContentLoaded', function() {
+      // Xử lý khi nhấn nút "Chọn ảnh đại diện"
+      document.querySelectorAll('.select-image-btn').forEach(button => {
+        button.addEventListener('click', function() {
+          const fileInput = this.closest('td').querySelector('.image-upload');
+          if (fileInput) fileInput.click();
+        });
+      });
+
+      // Xử lý khi chọn ảnh
+      document.querySelectorAll('.image-upload').forEach(input => {
+        input.addEventListener('change', function() {
+          const productCode = this.dataset.productCode;
+          const file = this.files[0];
+          if (file && productCode) {
+            uploadImage(file, productCode);
+          } else {
+            console.warn('File or productCode missing');
+          }
+        });
+      });
+      // Xử lý khi nhấn nút "Xóa"
+      document.querySelectorAll('.delete-product-btn').forEach(button => {
+        button.addEventListener('click', function() {
+          const productCode = this.closest('td').querySelector('.image-upload').dataset.productCode;
+          if (productCode && confirm(`Bạn có chắc muốn xóa sản phẩm với mã ${productCode} không?`)) {
+            deleteProduct(productCode);
+          }
+        });
+      });
+
+
+      // Hàm tải ảnh lên server
+      async function uploadImage(file, productCode) {
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("productCode", productCode);
+
+        try {
+          const response = await fetch('/api/products/upload-image', {
+            method: 'POST',
+            body: formData
+          });
+
+          if (response.ok) {
+            const imageUrl = await response.text();
+            const img = document.querySelector(`img[data-product-code="${productCode}"]`);
+            if (img) img.src = imageUrl;
+            alert("Ảnh đã được cập nhật.");
+          } else {
+            alert("Lỗi khi tải ảnh.");
+          }
+        } catch (error) {
+          console.error("Lỗi khi tải ảnh:", error);
+          alert("Lỗi kết nối server.");
+        }
+      }
+      // Hàm xóa sản phẩm
+      async function deleteProduct(productCode) {
+        try {
+          const response = await fetch(`/api/products/delete/${productCode}`, {
+            method: 'DELETE'
+          });
+
+          if (response.ok) {
+            alert("Sản phẩm đã được xóa.");
+            window.location.reload();
+          } else {
+            alert("Lỗi khi xóa sản phẩm.");
+          }
+        } catch (error) {
+          console.error("Lỗi khi xóa sản phẩm:", error);
+          alert("Lỗi kết nối server.");
+        }
+      }
+    });
+
   </script>
 </th:block>
 </body>
