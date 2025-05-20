@@ -25,4 +25,6 @@ public interface ProductRepository extends JpaRepository<Product, String> {
     int clearCategoryFromProducts(@Param("categoryCode") String categoryCode);
 
 
+
+
 }
