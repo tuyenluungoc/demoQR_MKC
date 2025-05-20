@@ -844,10 +844,12 @@
                                     <span class="tg-bookprice">
                                     <ins th:text="${#numbers.formatInteger(product.price, 0, 'COMMA') + ' VND'}"></ins>
                                 </span>
-                                    <a class="tg-btn tg-btnstyletwo" th:href="@{'/cart/add/' + ${product.productCode}}">
-                                        <i class="fa fa-shopping-basket"></i>
+                                    <button class="tg-btn tg-btnstyletwo add-to-cart-btn"
+                                            th:data-product-code="${product.productCode}">
+
+                                    <i class="fa fa-shopping-basket"></i>
                                         <em>Add To Basket</em>
-                                    </a>
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -856,6 +858,10 @@
             </div>
         </div>
     </section>
+    <div id="cart-menu" class="tg-cartmenu">
+        <h3>Your Cart</h3>
+        <p>Total items: <span id="cart-count">0</span></p>
+    </div>
 
 
     <section class="tg-bglight tg-haslayout">
@@ -1241,19 +1247,51 @@
 <script src="/web/js/main.js"></script>
 <script>
 
-        function logout() {
-            axios.post("/api/auth/logout")
-                .then(function (response) {
-                    toastr.success('Đăng xuất thành công.')
-                    setTimeout(function () {
-                        window.location.href = "/dang-nhap";
-                    }, 1500);
+    function logout() {
+        axios.post("/api/auth/logout")
+            .then(function (response) {
+                toastr.success('Đăng xuất thành công.')
+                setTimeout(function () {
+                    window.location.href = "/dang-nhap";
+                }, 1500);
+            })
+            .catch(function (error) {
+                console.log(error);
+                toastr.error(error.response.data.message)
+            });
+    }
+
+    document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const productCode = this.getAttribute('data-product-code');
+            const quantity = 1; // mặc định số lượng là 1
+
+            fetch(`/api/cart/add?productCode=${encodeURIComponent(productCode)}&quantity=${quantity}`, {
+                method: 'POST'
+            })
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                    updateCartCount();
                 })
-                .catch(function (error) {
-                    console.log(error);
-                    toastr.error(error.response.data.message)
+                .catch(error => {
+                    console.error('Lỗi khi thêm vào giỏ:', error);
+                    alert('Thêm vào giỏ hàng thất bại!');
                 });
-        }
+        });
+    });
+
+    // Hàm cập nhật số lượng sản phẩm trong giỏ hàng
+    function updateCartCount() {
+        fetch('/api/cart/count?userCode=YOUR_USER_CODE_HERE') // Thay YOUR_USER_CODE_HERE bằng mã người dùng thật sự
+            .then(response => response.json())
+            .then(count => {
+                document.getElementById('cart-count').innerText = count;
+            });
+    }
+
+    // Gọi cập nhật ngay khi trang được tải
+    updateCartCount();
 
 </script>
 </body>
