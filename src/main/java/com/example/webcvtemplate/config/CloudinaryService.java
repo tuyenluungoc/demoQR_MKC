@@ -1,2 +1,4 @@
-package com.example.webcvtemplate.config;public class CloudinaryService {
+package com.example.webcvtemplate.config;
+
+public class CloudinaryService {
 }

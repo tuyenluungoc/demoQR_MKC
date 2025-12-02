@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Trang Chủ</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="stylesheet" href="/web/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/web/css/normalize.css">
+        <link rel="stylesheet" href="/web/css/font-awesome.min.css">
+        <link rel="stylesheet" href="/web/css/icomoon.css">
+        <link rel="stylesheet" href="/web/css/jquery-ui.css">
+        <link rel="stylesheet" href="/web/css/owl.carousel.css">
+        <link rel="stylesheet" href="/web/css/transitions.css">
+        <link rel="stylesheet" href="/web/css/main.css">
+        <link rel="stylesheet" href="/web/css/color.css">
+        <link rel="stylesheet" href="/web/css/responsive.css">
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+
+        <script src="/web/js/vendor/modernizr-2.8.3-respond-1.4.2.min.js"></script>
+    </head>
+
+<body>
+<th:block th:replace="~{web/fragments/header :: header}"></th:block>
+
+<div class="order-container">
+    <h2>Chi tiết đơn hàng</h2>
+
+    <!-- Thông tin đơn hàng -->
+    <div class="order-summary">
+        <p><strong>Mã đơn hàng:</strong> #DH123456</p>
+        <p><strong>Ngày đặt:</strong> 10/06/2025</p>
+        <p><strong>Trạng thái:</strong> <span class="status shipped">Đã giao hàng</span></p>
+    </div>
+
+    <!-- Thông tin sản phẩm -->
+    <div class="order-items">
+        <h3>Sản phẩm</h3>
+        <div class="order-item">
+            <img src="web/image/products/Langbac.jpg" alt="product">
+            <div class="item-info">
+                <h4>Combo móc khóa gỗ Hà Nội</h4>
+                <p>Số lượng: 2</p>
+                <p>Giá: 50.000₫</p>
+            </div>
+            <div class="item-total">Tổng: 100.000₫</div>
+        </div>
+
+        <div class="order-item">
+            <img src="/web/image/products/vanmieu.jpg" alt="product">
+            <div class="item-info">
+                <h4>Mô hình Văn Miếu mini</h4>
+                <p>Số lượng: 1</p>
+                <p>Giá: 120.000₫</p>
+            </div>
+            <div class="item-total">Tổng: 120.000₫</div>
+        </div>
+    </div>
+
+    <!-- Tổng tiền -->
+    <div class="order-total">
+        <p><strong>Tạm tính:</strong> 220.000₫</p>
+        <p><strong>Phí vận chuyển:</strong> 20.000₫</p>
+        <p class="total"><strong>Tổng cộng:</strong> 240.000₫</p>
+    </div>
+
+    <!-- Thông tin giao hàng -->
+    <div class="shipping-info">
+        <h3>Thông tin giao hàng</h3>
+        <p><strong>Người nhận:</strong> Nguyễn Văn A</p>
+        <p><strong>Địa chỉ:</strong> 13 P. Trịnh Văn Bô, Hà Nội</p>
+        <p><strong>SĐT:</strong> 0867431821</p>
+        <p><strong>Ghi chú:</strong> Giao trong giờ hành chính</p>
+    </div>
+</div>
+
+
+<th:block th:replace="~{web/fragments/footer :: footer}"></th:block>
+</body>
+</html>
